@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" class="theme-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRehber — W3Schools Tarzı Yapay Zeka Mühendisliği Rehberi</title>
+  <meta name="description" content="Prompt Engineering, Context Engineering, RAG, Agentic AI, MCP, Harness Engineering ve LLM Evaluation konularında Türkçe interaktif AI Mühendisliği eğitim platformu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-dark">
+  <!-- Top Header Bar -->
+  <header class="w3-topbar" role="banner">
+    <div class="w3-topbar-left">
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="w3-icon-btn w3-mobile-toggle"
+        aria-label="Sol menüyü aç veya kapat"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#/" id="brandHomeLink" class="w3-brand" aria-label="AIRehber Ana Sayfa ve Yapılacaklar Yol Haritası">
+        <span class="w3-brand-box">AI</span>
+        <span class="w3-brand-text">Rehber<span class="w3-brand-dot">.tr</span></span>
+      </a>
+
+      <nav class="w3-topbar-quick" aria-label="Hızlı erişim">
+        <button type="button" id="roadmapNavBtn" class="w3-roadmap-pill" title="Yapılacaklar & Öğrenme Yol Haritası">
+          <span class="w3-roadmap-pill-dot" aria-hidden="true"></span>
+          <span id="roadmapBtnLabel">Yapılacaklar (0/9)</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Global Instant Search -->
+    <div class="w3-search-container" id="searchContainer">
+      <div class="w3-search-input-wrap">
+        <svg class="w3-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="w3-search-input"
+          placeholder="Ders, konu veya kavram ara... (RAG, MCP, CoT, RRF)"
+          autocomplete="off"
+          aria-label="Tüm derslerde ara"
+        />
+        <kbd class="w3-search-kbd" id="searchShortcutHint">Ctrl+K</kbd>
+      </div>
+      <div id="searchResultsDropdown" class="w3-search-dropdown" role="listbox" hidden></div>
+    </div>
+
+    <!-- Header Right Controls -->
+    <div class="w3-topbar-right">
+      <div class="w3-lesson-stat-chip" id="headerLessonStat" title="Tamamlanan Ders İlerlemesi">
+        <span class="w3-stat-check">✓</span>
+        <span id="headerLessonCount">0/45 Ders</span>
+      </div>
+
+      <button
+        type="button"
+        id="themeToggleBtn"
+        class="w3-theme-btn"
+        aria-label="Koyu ve Açık Tema Değiştir"
+        title="Tema Değiştir (Koyu / Açık)"
+      >
+        <span id="themeIconWrap" class="w3-theme-icon" aria-hidden="true"></span>
+        <span id="themeLabelText" class="w3-theme-label">Açık Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Signature W3Schools Dark Horizontal Topic Bar (#282A35) -->
+  <nav class="w3-topicbar" aria-label="Konular Menüsü">
+    <div class="w3-topicbar-scroll" id="topicNavbarList">
+      <!-- Populated dynamically from window.AIREHBER_TOPICS sorted by topic.order -->
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="w3-sidebar-backdrop" hidden></div>
+
+  <!-- Main Shell Grid: Left Sidebar + Center Reading Area -->
+  <div class="w3-shell" id="appShell">
+    <aside id="leftSidebar" class="w3-sidebar" aria-label="Ders İçindekiler Menüsü">
+      <div id="sidebarContent" class="w3-sidebar-inner">
+        <!-- Populated dynamically based on current view / active topic -->
+      </div>
+    </aside>
+
+    <main id="mainContent" class="w3-main" tabindex="-1">
+      <div id="contentViewport" class="w3-content-container">
+        <!-- Populated dynamically by js/app.js -->
+        <noscript>
+          <div class="w3-callout w3-callout-warning">
+            <strong>JavaScript Gerekli:</strong> AIRehber interaktif derslerini görüntülemek için tarayıcınızda JavaScript etkin olmalıdır.
+          </div>
+        </noscript>
+      </div>
+
+      <footer class="w3-footer">
+        <div class="w3-footer-inner">
+          <div class="w3-footer-brand">
+            <span class="w3-brand-box w3-brand-box-sm">AI</span>
+            <strong>AIRehber.tr</strong> — Modern Yapay Zeka Mühendisliği Öğrenme Platformu
+          </div>
+          <p class="w3-footer-note">
+            W3Schools öğrenme ergonomisinden ilham alınarak <strong>Yapılacaklar</strong> AI Mühendisliği müfredatı için tasarlanmıştır. İlerlemeniz tarayıcınızda yerel olarak saklanır.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Non-blocking Toast Container -->
+  <div id="toastContainer" class="w3-toast-container" aria-live="polite"></div>
+
+  <!-- Exact Required Script Load Order -->
+  <script src="js/data-init.js"></script>
+  <script src="js/topics/01-prompt-engineering.js"></script>
+  <script src="js/topics/02-context-engineering.js"></script>
+  <script src="js/topics/03-rag.js"></script>
+  <script src="js/topics/04-rag-retrieval.js"></script>
+  <script src="js/topics/05-agentic-rag.js"></script>
+  <script src="js/topics/06-agentic-ai.js"></script>
+  <script src="js/topics/07-agents-vs-mcp.js"></script>
+  <script src="js/topics/08-harness-engineering.js"></script>
+  <script src="js/topics/09-llm-evaluation.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
